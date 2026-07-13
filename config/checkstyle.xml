@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+    Convenções Java do auth-service (fonte: openspec/config.yaml).
+    Os SUFIXOS DE PAPEL (...UseCase/Service/Adapter/Port/Entity) são impostos por
+    ArchUnit (ArchitectureTest), que entende pacote — mais preciso que Checkstyle aqui.
+    Este arquivo cobre as convenções de nomenclatura e imports do Java.
+-->
+<module name="Checker">
+    <property name="severity" value="error"/>
+    <property name="charset" value="UTF-8"/>
+
+    <module name="TreeWalker">
+        <!-- Imports -->
+        <module name="AvoidStarImport"/>
+        <module name="UnusedImports"/>
+        <module name="RedundantImport"/>
+
+        <!-- Nomenclatura Java padrão -->
+        <module name="TypeName"/>
+        <module name="MethodName"/>
+        <module name="MemberName"/>
+        <module name="ParameterName"/>
+        <module name="LocalVariableName"/>
+        <module name="LocalFinalVariableName"/>
+        <!-- Permite o logger idiomático 'log' além de CONSTANTES_MAIUSCULAS -->
+        <module name="ConstantName">
+            <property name="format" value="^(log|[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$"/>
+        </module>
+        <module name="PackageName"/>
+        <module name="StaticVariableName"/>
+    </module>
+</module>

@@ -1,0 +1,57 @@
+schema: spec-driven
+
+# Project context — injetado na IA ao criar/aplicar artefatos.
+# Esta é a "constituição de engenharia" do projeto (fonte da verdade).
+context: |
+  # Auth Service — Engineering Standards
+
+  Microserviço de autenticação/autorização (Spring Boot 3, Java 21) que serve
+  todo o portfólio. Arquitetura hexagonal (Ports & Adapters).
+
+  ## Arquitetura
+  - Hexagonal: domain/ (model, port/in, port/out, service, exception),
+    application/ (dto, mapper), adapter/ (in/web, out/{persistence,security,cache,vault,email}), config/.
+  - O pacote `domain/` NÃO depende de infraestrutura pesada: proibido importar web, JPA/Hibernate,
+    Spring Data, persistência, nem os pacotes application/ e adapter/.
+  - Anotações de injeção do Spring (@Service, @Component, @Value) são TOLERADAS no domínio
+    (decisão pragmática — ver add-quality-gates/design.md §1).
+  - Adapters são trocáveis sem tocar no domínio. (Imposto por ArchUnit — ver change add-quality-gates.)
+
+  ## Estilo de código
+  - Complexidade ciclomática <= 10 por método; métodos ~<= 40 linhas; <= 5 parâmetros.
+  - Guard clauses no início do método em vez de if aninhado; evitar else desnecessário.
+  - DTOs de request/response são records imutáveis. Modelo de domínio segue classes com setters.
+
+  ## Erros e null
+  - Erros de negócio = exceções de domínio, capturadas SÓ na borda (GlobalExceptionHandler).
+  - Proibido try-catch espalhado pela lógica; proibido catch vazio / engolir exceção.
+  - Proibido retornar null: usar Optional quando o valor pode faltar (ex.: findByEmail).
+  - Parâmetros validados por guard clause no início do método.
+
+  ## Nomenclatura
+  - Convenções Java padrão (camelCase, CONSTANTES em UPPER_SNAKE).
+  - Sufixos de papel OBRIGATÓRIOS: ...UseCase, ...Service, ...Adapter, ...Port,
+    ...Entity, ...Request, ...Response.
+
+  ## Testes e cobertura
+  - Test-after (ordem livre); a qualidade é garantida pelo gate de cobertura, não pela ordem.
+  - Cobertura: >= 90% no núcleo (domain/service), >= 70% no geral. (Imposto por JaCoCo.)
+
+  ## Observabilidade
+  - Log JSON estruturado com traceId e userId.
+  - NUNCA logar senha, hash, token ou PII — mascarar dados sensíveis.
+
+  Nota: os itens marcados como "imposto por" viram gates automáticos no build via a
+  change `add-quality-gates` (ArchUnit, PMD, Checkstyle, JaCoCo). Enquanto ela não for
+  aplicada, valem como guia de revisão.
+
+# Regras por artefato.
+rules:
+  proposal:
+    - Declarar como a mudança respeita (ou justificadamente desvia) os engineering standards do context.
+  design:
+    - Registrar qualquer desvio de arquitetura/estilo com rationale explícito.
+    - Toda decisão de fronteira (o que entra no domínio vs adapter) deve ser justificada.
+  tasks:
+    - Incluir tarefa de teste para todo fluxo crítico; cobertura alvo 90% núcleo / 70% geral.
+    - Nenhuma tarefa pode introduzir dependência de framework no pacote domain/.

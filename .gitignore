@@ -1,0 +1,34 @@
+# Maven / build
+target/
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.qodo/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets (nunca commitar segredos reais)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+
+# Node artifact estranho neste projeto Java
+package-lock.json
+node_modules/

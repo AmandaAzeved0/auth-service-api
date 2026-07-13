@@ -1,0 +1,2 @@
+- [Ask before compile/test](feedback_no_compile.md) — Always ask who runs builds/tests before executing
+- [Gates over prose](feedback_gates_over_prose.md) — Enforce standards via build gates, measure-first, adjustable on this learning project

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="auth-service"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        Engineering standards do auth-service (fonte: openspec/config.yaml).
+        Conjunto enxuto e alinhado à constituição — evita o ruído do ruleset default.
+    </description>
+
+    <!-- Complexidade ciclomática <= 10 por método -->
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <properties>
+            <property name="methodReportLevel" value="10"/>
+        </properties>
+    </rule>
+
+    <!-- Tamanho de método ~<= 40 linhas -->
+    <rule ref="category/java/design.xml/NcssCount">
+        <properties>
+            <property name="methodReportLevel" value="40"/>
+        </properties>
+    </rule>
+
+    <!-- <= 5 parâmetros (minimum=6 reporta a partir de 6) -->
+    <rule ref="category/java/design.xml/ExcessiveParameterList">
+        <properties>
+            <property name="minimum" value="6"/>
+        </properties>
+    </rule>
+
+    <!-- Não usar exceção como fluxo de controle -->
+    <rule ref="category/java/design.xml/ExceptionAsFlowControl"/>
+
+    <!-- Proibir catch vazio / engolir exceção -->
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>
+
+    <!-- Preferir coleção vazia a retornar null -->
+    <rule ref="category/java/errorprone.xml/ReturnEmptyCollectionRatherThanNull"/>
+
+</ruleset>
